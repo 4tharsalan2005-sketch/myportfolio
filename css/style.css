@@ -192,3 +192,30 @@ h2{font-size:32px;line-height:1.15}
 .blob{filter:blur(60px);opacity:.35;animation:none}
 .row:hover,.lg:hover,.lg.on,.tile:hover,.shot:hover{transform:none}
 }
+
+.top h1{font-family:'Playfair Display',Georgia,serif}
+.fact{position:relative}
+.fact a::after{content:"";position:absolute;inset:0;border-radius:18px}
+
+/* ---- running gallery ---- */
+.marquee{overflow:hidden;padding:8px 0}
+.track{display:flex;width:max-content;animation:run 25s linear infinite}
+.track .shot{flex:none;width:clamp(150px,22vw,220px);margin-right:12px;overflow:hidden}
+.track .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}}
+
+/* gallery arrows */
+.gwrap{position:relative}
+.marquee{overflow-x:auto;scrollbar-width:none}
+.marquee::-webkit-scrollbar{display:none}
+.track{animation:none}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px var(--shadow)}
+.prev{left:6px}.next{right:6px}
+
+/* outline drawing on profile photo */
+.photo{position:relative}
+.trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trace path{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 4px var(--accent));transition:stroke-dashoffset 1.6s ease,opacity .3s}
+.photo:hover .trace path{stroke-dashoffset:0;opacity:1}
