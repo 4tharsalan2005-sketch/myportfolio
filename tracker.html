@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support a School in Khan Yunis, Gaza – 60,000 LKR Goal</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg1:#f3fbf6;--bg2:#ffffff;--text:#173a27;--muted:#5f7f6d;
+  --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.95);--field:rgba(255,255,255,.8);
+  --accent:#2fae68;--accent-t:#fff;--track:rgba(47,174,104,.14);--red:#2fae68;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Outfit',system-ui,sans-serif;color:var(--text);min-height:100vh;background:radial-gradient(circle at 50% -10%,#ffffff 0%,#eefaf2 55%,#e2f5ea 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;pointer-events:none}
+.b1{width:360px;height:360px;background:#a7e8c3;top:-80px;left:-80px}
+.b2{width:320px;height:320px;background:#ffffff;bottom:-60px;right:-60px;opacity:.9}
+.b3{width:240px;height:240px;background:#c9f2dc;top:45%;left:55%;opacity:.6}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:18px}
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:28px;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 10px 36px rgba(47,174,104,.14),inset 0 1px 0 #fff;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.25rem;font-weight:800;letter-spacing:.01em}
+h1 span{color:var(--red)}
+.sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.btn{font:inherit;font-weight:700;font-size:.85rem;border:1px solid var(--glass-b);cursor:pointer;
+  border-radius:999px;padding:10px 20px;color:var(--text);background:var(--field);
+  backdrop-filter:blur(10px);transition:transform .15s,background .2s}
+.btn:hover{background:var(--glass-b)}.btn:active{transform:scale(.95)}
+.btn.primary{background:var(--accent);color:var(--accent-t);border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn.sm{padding:6px 14px;font-size:.75rem}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2{font-size:1.5rem;font-weight:800}
+.desc{color:var(--muted);font-size:.9rem;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{background:var(--field);border:1px solid var(--glass-b);border-radius:22px;padding:14px 16px}
+.stat small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:1.25rem;font-weight:800;margin-top:4px}
+.stat.reached{background:var(--accent);border-color:transparent;box-shadow:0 8px 24px rgba(47,174,104,.4)}
+.stat.reached small,.stat.reached b{color:#fff;text-shadow:none;animation:none}
+.barhead{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;margin-bottom:8px}
+.track{position:relative;height:18px;border-radius:999px;background:var(--track);overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:var(--accent);box-shadow:0 0 14px rgba(47,174,104,.45);transition:width .8s cubic-bezier(.3,1.2,.4,1)}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.mark{font-size:.72rem;color:var(--muted);border-radius:999px;padding:6px 4px;background:var(--field);border:1px solid var(--glass-b);font-weight:600}
+.mark.done{background:var(--accent);color:var(--accent-t);border-color:transparent}
+.cols{display:grid;grid-template-columns:7fr 5fr;gap:18px}
+@media(max-width:780px){.cols{grid-template-columns:1fr}.stats{gap:8px}.stat b{font-size:1rem}}
+h3{font-size:1.05rem;font-weight:800;margin-bottom:14px}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.presets .btn{padding:9px 4px;font-size:.78rem;color:var(--accent)}
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+label{font-size:.75rem;font-weight:700;display:block;margin:0 0 5px 6px}
+input,select{width:100%;font:inherit;font-size:.9rem;color:var(--text);background:var(--field);
+  border:1px solid var(--glass-b);border-radius:999px;padding:11px 16px;outline:none;transition:box-shadow .2s}
+input:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+input::placeholder{color:var(--muted)}
+option{color:#111}
+.custom{display:flex;gap:10px;align-items:center}.custom input{flex:1}.actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.feedhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.feedhead h3{margin:0}.feedhead div{display:flex;gap:6px;flex-wrap:wrap}
+#list{display:grid;gap:10px;max-height:400px;overflow-y:auto;padding-right:2px;align-content:start}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--field);
+  border:1px solid var(--glass-b);border-radius:22px;padding:12px 14px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-t);display:grid;place-items:center;font-weight:800;flex:none}
+.who{display:flex;gap:12px;min-width:0}
+.name{font-weight:700;font-size:.9rem}
+.tag{font-size:.65rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--track);margin-left:6px;white-space:nowrap}
+.note{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:2px}
+.time{font-size:.65rem;color:var(--muted);margin-top:3px}
+.amt{font-weight:800;color:var(--accent);white-space:nowrap;font-size:.9rem}
+.empty{text-align:center;color:var(--muted);padding:30px 0;font-size:.85rem}
+footer{text-align:center;font-size:.75rem;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);opacity:0;
+  transition:.3s;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:999px;padding:12px 22px;font-size:.85rem;font-weight:600;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#modal{position:fixed;inset:0;background:rgba(23,58,39,.35);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:30}
+#modal.open{display:grid}
+#modal .glass{max-width:440px;width:100%;background:#fff}
+#preview{white-space:pre-wrap;font-size:.8rem;background:var(--field);border-radius:20px;padding:14px;margin:12px 0;line-height:1.5;text-align:left}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+
+<header class="glass" style="padding:16px 22px;border-radius:999px">
+  <div>
+    <h1>HELP A <span>SCHOOL</span> IN GAZA</h1>
+    <p class="sub">Khan Yunis School Project · Fundraiser from Sri Lanka</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn" href="index.html">Back to portfolio</a>
+    <button class="btn primary" onclick="openShare()">Share Goal</button>
+  </div>
+</header>
+
+<section class="glass">
+  <h2>Support a School in Khan Yunis, Gaza</h2>
+  <p class="desc">Help provide books, learning supplies, classroom essentials, and a safe space for children to continue their education in Khan Yunis, Gaza.</p>
+  <div class="stats">
+    <div class="stat"><small>Raised</small><b id="sRaised">Rs. 0</b></div>
+    <div class="stat" id="tStat"><small>Target</small><b id="tVal">Rs. 60,000</b></div>
+    <div class="stat"><small>Remaining</small><b id="sLeft">Rs. 60,000</b></div>
+  </div>
+  <div class="barhead"><span id="pct">0%</span><span id="donors">0 donors</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</section>
+
+<div class="cols">
+  <section class="glass">
+    <h3>Add Contribution</h3>
+    <div class="presets">
+      <button class="btn" type="button" onclick="addAmount(500)">+500</button>
+      <button class="btn" type="button" onclick="addAmount(1000)">+1,000</button>
+      <button class="btn" type="button" onclick="addAmount(2500)">+2,500</button>
+      <button class="btn" type="button" onclick="addAmount(5000)">+5,000</button>
+    </div>
+    <form id="f" class="custom">
+      <input id="amt" type="number" min="1" step="any" required placeholder="Type another amount (LKR)" inputmode="numeric">
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <div class="actions">
+      <button class="btn" type="button" onclick="resetAll()">Clear All</button>
+      <button class="btn" type="button" onclick="undoLast()">Undo</button>
+    </div>
+  </section>
+
+  <section class="glass">
+    <div class="feedhead">
+      <h3>Donations</h3>
+      <div>
+        <button class="btn sm" onclick="sortBy('latest')">Newest</button>
+        <button class="btn sm" onclick="sortBy('highest')">Highest</button>
+        <button class="btn sm primary" onclick="exportPDF()">Export PDF</button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<footer>Sri Lanka for Khan Yunis, Gaza · Target: 60,000 LKR</footer>
+</div>
+
+<div id="toast"></div>
+<div id="modal" onclick="if(event.target===this)closeShare()">
+  <div class="glass" style="text-align:center">
+    <h3 style="margin:0">Share this update</h3>
+    <div id="preview"></div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn primary" onclick="copyShare()">Copy Text</button>
+      <button class="btn" onclick="closeShare()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GOAL=60000;
+const CAMPAIGN_NAME='Support a School in Khan Yunis, Gaza';
+const STORAGE_KEY='khan_yunis_school_donations_v1';
+const seed=[];
+
+function loadDonations(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return [...seed];
+    const parsed=JSON.parse(raw);
+    return Array.isArray(parsed)?parsed:[...seed];
+  }catch(e){
+    return [...seed];
+  }
+}
+
+function saveDonations(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(donations));
+  }catch(e){
+    toast('Could not save locally');
+  }
+}
+
+let donations=loadDonations();
+let lastDonation=null;
+const $=id=>document.getElementById(id);
+const lkr=n=>'Rs. '+Number(n).toLocaleString('en-US');
+const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const total=()=>donations.reduce((s,d)=>s+Number(d.amount),0);
+
+function formatDateTime(date){
+  return date.toLocaleString('en-GB',{
+    day:'numeric',
+    month:'short',
+    year:'numeric',
+    hour:'2-digit',
+    minute:'2-digit',
+    hour12:true
+  });
+}
+
+function render(){
+  const t=total(),pct=Math.min(100,Math.round(t/GOAL*100));
+  $('sRaised').textContent=lkr(t);
+  $('sLeft').textContent=lkr(Math.max(0,GOAL-t));
+  $('pct').textContent=pct+'% raised';
+  $('donors').textContent=donations.length+' donors';
+  $('fill').style.width=pct+'%';
+  $('tStat').classList.toggle('reached',t>=GOAL);
+  $('list').innerHTML=donations.length?donations.map(d=>`
+    <div class="item"><div><div class="name">Contribution</div><div class="time">${esc(d.time)}</div></div>
+    <div class="amt">${lkr(d.amount)}</div></div>`).join('')
+    :'<div class="empty">No contributions yet. Be the first to step forward.</div>';
+}
+
+function addAmount(a){
+  a=parseFloat(a);
+  if(isNaN(a)||a<=0){toast('Enter a valid amount');return}
+  const now=new Date();
+  const donation={
+    id:now.getTime(),
+    amount:a,
+    date:now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
+    clock:now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:true}),
+    time:formatDateTime(now),
+    createdAt:now.toISOString()
+  };
+  donations.unshift(donation);
+  lastDonation=donation;
+  saveDonations();
+  render();
+  toast(total()>=GOAL?'Target reached! Alhamdulillah 🇵🇸':lkr(a)+' added & saved');
+}
+
+function redoLast(){
+  if(lastDonation===null){toast('No donation to redo');return}
+  addAmount(lastDonation.amount);
+}
+
+function undoLast(){
+  if(lastDonation===null){toast('No donation to undo');return}
+  const index=donations.findIndex(d=>d.id===lastDonation.id);
+  if(index===-1){toast('No donation to undo');return}
+  donations.splice(index,1);
+  lastDonation=null;
+  saveDonations();
+  render();
+  toast('Last donation undone');
+}
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  addAmount($('amt').value);
+  $('amt').value='';
+});
+
+function sortBy(k){
+  donations.sort((a,b)=>k==='highest'?b.amount-a.amount:b.id-a.id);
+  saveDonations();
+  render();
+}
+
+function resetAll(){
+  if(!donations.length){toast('Nothing to clear');return}
+  if(!confirm('Clear all saved contributions?'))return;
+  donations=[...seed];
+  lastDonation=null;
+  saveDonations();
+  render();
+  toast('All contributions cleared');
+}
+
+function exportPDF(){
+  if(!donations.length){toast('No entries to export');return}
+  if(!window.jspdf||!window.jspdf.jsPDF){toast('PDF library loading, try again');return}
+
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const t=total();
+  const rem=Math.max(0,GOAL-t);
+  const pct=Math.min(100,Math.round(t/GOAL*100));
+  const exportedAt=formatDateTime(new Date());
+
+  // Header Banner
+  doc.setFillColor(23,58,39);
+  doc.roundedRect(14,14,182,28,4,4,'F');
+
+  doc.setTextColor(255,255,255);
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(16);
+  doc.text(CAMPAIGN_NAME,20,25);
+
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(201,242,220);
+  doc.text(`Fundraiser Report · Generated on ${exportedAt}`,20,33);
+
+  // Summary Boxes (Target, Total Raised, Entries)
+  const cards=[
+    {label:'TARGET AMOUNT',value:lkr(GOAL)},
+    {label:'TOTAL RAISED',value:`${lkr(t)} (${pct}%)`},
+    {label:'TOTAL ENTRIES',value:`${donations.length} (${lkr(rem)} left)`}
+  ];
+
+  cards.forEach((c,i)=>{
+    const x=14+(i*62);
+    doc.setFillColor(243,251,246);
+    doc.setDrawColor(167,232,195);
+    doc.roundedRect(x,48,58,20,3,3,'FD');
+
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(7.5);
+    doc.setTextColor(95,127,109);
+    doc.text(c.label,x+4,54.5);
+
+    doc.setFontSize(11);
+    doc.setTextColor(23,58,39);
+    doc.text(c.value,x+4,62.5);
+  });
+
+  // Entries Table
+  const bodyRows=donations.map((d,idx)=>{
+    const dt=d.createdAt?new Date(d.createdAt):new Date(d.id);
+    const dateStr=d.date||dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    const timeStr=d.clock||dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:true});
+    return [idx+1,'Contribution',lkr(d.amount),dateStr,timeStr];
+  });
+
+  doc.autoTable({
+    startY:74,
+    head:[['#','Entry','Amount','Date','Time']],
+    body:bodyRows,
+    foot:[['','Total Raised',lkr(t),`${donations.length} Entries`,'']],
+    theme:'grid',
+    headStyles:{fillColor:[47,174,104],textColor:[255,255,255],fontStyle:'bold',fontSize:9.5},
+    footStyles:{fillColor:[238,250,242],textColor:[23,58,39],fontStyle:'bold',fontSize:9.5},
+    bodyStyles:{textColor:[23,58,39],fontSize:9},
+    alternateRowStyles:{fillColor:[249,253,250]},
+    columnStyles:{
+      0:{cellWidth:14,halign:'center'},
+      1:{cellWidth:52},
+      2:{cellWidth:42,halign:'right',fontStyle:'bold'},
+      3:{cellWidth:42},
+      4:{cellWidth:32}
+    },
+    margin:{left:14,right:14}
+  });
+
+  const stamp=new Date().toISOString().slice(0,10);
+  doc.save(`Khan_Yunis_School_Donations_${stamp}.pdf`);
+  toast('PDF exported');
+}
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
+function shareText(){
+  const t=total(),p=Math.min(100,Math.round(t/GOAL*100));
+  return `🇵🇸 HELP A SCHOOL IN KHAN YUNIS, GAZA 🇵🇸\n\n🎯 Target: Rs. 60,000 LKR\n💰 Raised: ${lkr(t)} (${p}%)\n⏳ Remaining: ${lkr(Math.max(0,GOAL-t))}\n👥 Supporters: ${donations.length}\n\nSupporting students in Khan Yunis with books, learning supplies, classroom essentials, and a safe space to learn.\n\nEvery rupee counts. 🍉`;
+}
+function openShare(){$('preview').textContent=shareText();$('modal').classList.add('open')}
+function closeShare(){$('modal').classList.remove('open')}
+function copyShare(){
+  const txt=shareText();
+  const done=()=>{toast('Copied to clipboard');closeShare()};
+  try{navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done))}catch(e){fallback(txt,done)}
+}
+function fallback(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch(e){toast('Copy failed')}
+  document.body.removeChild(ta);
+}
+render();
+</script>
+</body>
+</html>
