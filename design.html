@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Graphic Design | Anaab Arsalan</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,13 +12,24 @@
 <header class="bar"><div class="barin"><a class="brand" href="index.html">Anaab Arsalan</a><nav id="nav"><a href="index.html">Home</a><a href="mindedge.html">Mind Edge</a><a href="noorcare.html">NoorCare</a><a href="design.html" class="on">Graphic Design</a></nav></div></header>
 <div class="wrap">
 <section class="panel" id="design">
-<h2>Graphic Design</h2>
-<p class="lead">Posters, notices and visuals made for seminars, events and fundraising.</p>
-<div class="rows"><div class="row"><b>Coming soon</b><span>Full details and work samples will be added here.</span></div></div>
+<div class="pagehead"><div><h2>Graphic Design</h2><p class="lead">Posters, designs and web projects made for seminars, events and fundraising.</p></div></div>
+<div class="filters" id="filters"><button type="button" class="fchip on" data-f="all">All</button><button type="button" class="fchip" data-f="poster">Posters</button><button type="button" class="fchip" data-f="design">Designs</button><button type="button" class="fchip" data-f="web">Web projects</button></div>
+<div class="works" id="works">
+<article class="work web" data-cat="web"><div class="wthumb">&lt;/&gt;</div><div class="wbody"><b>Donation tracker</b><span>A fundraising progress page with a live goal bar, built by hand with HTML, CSS and JavaScript.</span><div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i></div></div></article>
+<figure class="work" data-cat="poster"><div class="wthumb"><img src="images/g (1).png" alt="Poster 1"></div><figcaption>Add a caption</figcaption></figure>
+<figure class="work" data-cat="poster"><div class="wthumb"><img src="images/g (2).png" alt="Poster 2"></div><figcaption>Add a caption</figcaption></figure>
+<figure class="work" data-cat="poster"><div class="wthumb"><img src="images/g (3).png" alt="Poster 3"></div><figcaption>Add a caption</figcaption></figure>
+<figure class="work" data-cat="design"><div class="wthumb"><img src="images/g (4).png" alt="Design 4"></div><figcaption>Add a caption</figcaption></figure>
+<figure class="work" data-cat="design"><div class="wthumb"><img src="images/g (5).png" alt="Design 5"></div><figcaption>Add a caption</figcaption></figure>
+ 
+</div>
+<div class="lightbox" id="lb" hidden><button type="button" class="lbx" id="lbx" aria-label="Close">&times;</button><button type="button" class="lbn lbp" id="lbp" aria-label="Previous">&#8249;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class("lbn lbnx" id="lbnx" aria-label("Next">&#8250;</button></div>
 </section>
 
 <footer>Anaab Arsalan | Portfolio</footer>
 </div>
 <script src="js/site.js"></script>
+<script src="js/gallery.js"></script>
 </body>
 </html>
+ 
